@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Simple AI Chat</title>
+
+<style>
+
+/* ===============================
+   GLOBAL STYLES
+================================*/
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* ===============================
+   APP CONTAINER
+================================*/
+
+.app{
+width:900px;
+height:600px;
+background:#1e293b;
+border-radius:10px;
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+/* ===============================
+   HEADER
+================================*/
+
+.header{
+background:#020617;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.header h1{
+font-size:20px;
+}
+
+.theme-btn{
+background:#2563eb;
+border:none;
+color:white;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* ===============================
+   CHAT AREA
+================================*/
+
+.chat-area{
+flex:1;
+overflow-y:auto;
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+/* ===============================
+   MESSAGE STYLE
+================================*/
+
+.message{
+max-width:70%;
+padding:12px;
+border-radius:10px;
+font-size:14px;
+line-height:1.4;
+}
+
+.user{
+align-self:flex-end;
+background:#2563eb;
+}
+
+.bot{
+align-self:flex-start;
+background:#334155;
+}
+
+/* ===============================
+   INPUT AREA
+================================*/
+
+.input-area{
+display:flex;
+padding:15px;
+background:#020617;
+gap:10px;
+}
+
+input{
+flex:1;
+padding:10px;
+border-radius:6px;
+border:none;
+outline:none;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* ===============================
+   SCROLLBAR
+================================*/
+
+.chat-area::-webkit-scrollbar{
+width:6px;
+}
+
+.chat-area::-webkit-scrollbar-thumb{
+background:#2563eb;
+border-radius:10px;
+}
+
+/* ===============================
+   DARK MODE / LIGHT MODE
+================================*/
+
+.light{
+background:#f1f5f9;
+color:black;
+}
+
+.light .app{
+background:white;
+}
+
+.light .chat-area{
+background:#f8fafc;
+}
+
+.light .bot{
+background:#e2e8f0;
+}
+
+.light .header{
+background:#e2e8f0;
+}
+
+.light .input-area{
+background:#e2e8f0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+
+<div class="header">
+<h1>AI Chat Assistant</h1>
+<button class="theme-btn" onclick="toggleTheme()">Theme</button>
+</div>
+
+<!-- CHAT AREA -->
+
+<div id="chat" class="chat-area">
+
+<div class="message bot">
+Hello 👋 I am your AI assistant. Ask me anything.
+</div>
+
+</div>
+
+<!-- INPUT -->
+
+<div class="input-area">
+
+<input id="input" type="text" placeholder="Type message...">
+
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* ===========================
+   ELEMENTS
+===========================*/
+
+const chat = document.getElementById("chat")
+const input = document.getElementById("input")
+
+/* ===========================
+   SEND MESSAGE
+===========================*/
+
+function sendMessage(){
+
+let text = input.value.trim()
+
+if(text === "") return
+
+addMessage(text,"user")
+
+input.value=""
+
+setTimeout(()=>{
+
+let reply = aiReply(text)
+
+typeMessage(reply)
+
+},600)
+
+}
+
+/* ===========================
+   ADD MESSAGE
+===========================*/
+
+function addMessage(text,type){
+
+let div = document.createElement("div")
+
+div.className = "message " + type
+
+div.innerText = text
+
+chat.appendChild(div)
+
+chat.scrollTop = chat.scrollHeight
+
+}
+
+/* ===========================
+   TYPING EFFECT
+===========================*/
+
+function typeMessage(text){
+
+let div = document.createElement("div")
+
+div.className="message bot"
+
+chat.appendChild(div)
+
+let i=0
+
+let interval = setInterval(()=>{
+
+div.innerText += text.charAt(i)
+
+i++
+
+chat.scrollTop = chat.scrollHeight
+
+if(i>=text.length){
+
+clearInterval(interval)
+
+}
+
+},20)
+
+}
+
+/* ===========================
+   SIMPLE AI LOGIC
+===========================*/
+
+function aiReply(msg){
+
+msg = msg.toLowerCase()
+
+if(msg.includes("hello") || msg.includes("hi")){
+
+return "Hello! How can I help you today?"
+
+}
+
+if(msg.includes("name")){
+
+return "I am a simple AI built using HTML CSS and JavaScript."
+
+}
+
+if(msg.includes("who made you")){
+
+return "A developer created me as a demo AI chat interface."
+
+}
+
+if(msg.includes("time")){
+
+return "Current time is: " + new Date().toLocaleTimeString()
+
+}
+
+if(msg.includes("date")){
+
+return "Today's date is: " + new Date().toLocaleDateString()
+
+}
+
+if(msg.includes("html")){
+
+return "HTML is used to structure web pages."
+
+}
+
+if(msg.includes("css")){
+
+return "CSS is used to design web pages."
+
+}
+
+if(msg.includes("javascript")){
+
+return "JavaScript adds functionality to websites."
+
+}
+
+if(msg.includes("ai")){
+
+return "Artificial Intelligence allows machines to simulate human thinking."
+
+}
+
+if(msg.includes("bye")){
+
+return "Goodbye! Have a great day."
+
+}
+
+/* DEFAULT RESPONSE */
+
+let random = [
+
+"I understand. Tell me more.",
+"Interesting question!",
+"I am still learning AI.",
+"Can you explain more?",
+"That sounds cool.",
+"I will try to improve my answer.",
+"Thanks for asking.",
+"Let me think about that.",
+"Good question!",
+"I like chatting with you."
+
+]
+
+return random[Math.floor(Math.random()*random.length)]
+
+}
+
+/* ===========================
+   ENTER KEY SEND
+===========================*/
+
+input.addEventListener("keypress",function(e){
+
+if(e.key === "Enter"){
+
+sendMessage()
+
+}
+
+})
+
+/* ===========================
+   THEME TOGGLE
+===========================*/
+
+function toggleTheme(){
+
+document.body.classList.toggle("light")
+
+}
+
+</script>
+
+</body>
+</html>
